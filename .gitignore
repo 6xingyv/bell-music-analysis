@@ -1,0 +1,10 @@
+bin/
+obj/
+__pycache__/
+*.pyc
+worker/config.json
+dist/
+worker/models/*
+!worker/models/separator.tflite
+.env
+worker-token

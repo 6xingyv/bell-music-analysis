@@ -1,0 +1,11 @@
+-r requirements.txt
+ai-edge-litert==2.2.0
+soxr
+beat-this==1.1.0
+git+https://github.com/deezer/skey.git@80d9590e150b836a341dfc6dbf05aa20bc81d10b
+git+https://github.com/openmirlab/all-in-one-infer.git@c83bc00800fe5e6edf568ace427fd35587d7d567
+transformers==4.57.6
+torchvision
+timm
+matplotlib
+huggingface-hub

@@ -1,0 +1,23 @@
+{
+  "models": {
+    "rhythm": {
+      "checkpoint": "models/beat-this-final0.ckpt"
+    },
+    "key": {
+      "checkpoint": "models/skey.pt"
+    },
+    "stems": {
+      "checkpoint": "models/separator.tflite",
+      "device": "cpu"
+    },
+    "structure": {
+      "backend": "portable",
+      "model": "harmonix-all",
+      "reuseMss": true
+    },
+    "cues": {
+      "checkpoint": "models/cue-detr",
+      "processor": "models/cue-detr"
+    }
+  }
+}

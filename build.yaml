@@ -1,0 +1,11 @@
+name: "Music Analysis"
+guid: "aec34423-3d88-4546-b1da-2cb68fa3f212"
+version: "0.1.0.0"
+targetAbi: "12.0.0.0"
+framework: "net10.0"
+owner: "6xingyv"
+overview: "Music analysis for Bell."
+description: "Analyze rhythm, key, structure, stems, loudness and cue points with a separate Worker."
+category: "Metadata"
+artifacts:
+  - "Jellyfin.Plugin.MusicAnalysis.dll"

@@ -1,0 +1,5 @@
+*
+!requirements.txt
+!analysis_worker/
+!analysis_worker/*.py
+**/__pycache__

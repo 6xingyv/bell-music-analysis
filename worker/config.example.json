@@ -1,0 +1,6 @@
+{
+  "mediaRoots": ["/media/music"],
+  "ffmpeg": "ffmpeg",
+  "maxSeconds": 1200,
+  "models": {}
+}

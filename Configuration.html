@@ -1,0 +1,91 @@
+<div id="musicAnalysis" data-role="page" class="page type-interior pluginConfigurationPage">
+  <div data-role="content">
+    <div class="content-primary">
+      <form id="musicAnalysisForm">
+        <div class="checkboxContainer">
+          <label><input is="emby-checkbox" type="checkbox" id="musicAnalysisEnabled"> <span>Enable analysis</span></label>
+        </div>
+        <div class="checkboxContainer">
+          <label><input is="emby-checkbox" type="checkbox" id="musicAnalysisUpload"> <span>Send audio to the Worker over HTTP</span></label>
+        </div>
+        <div class="inputContainer">
+          <label for="musicAnalysisWorkerUrl">Worker address</label>
+          <input is="emby-input" id="musicAnalysisWorkerUrl" type="url" required>
+        </div>
+        <div class="inputContainer">
+          <label for="musicAnalysisServerPrefix">Jellyfin media prefix</label>
+          <input is="emby-input" id="musicAnalysisServerPrefix" type="text">
+        </div>
+        <div class="inputContainer">
+          <label for="musicAnalysisWorkerPrefix">Worker media prefix</label>
+          <input is="emby-input" id="musicAnalysisWorkerPrefix" type="text">
+        </div>
+        <div class="inputContainer">
+          <label for="musicAnalysisTimeout">Timeout per track (minutes)</label>
+          <input is="emby-input" id="musicAnalysisTimeout" type="number" min="1" max="120" required>
+        </div>
+        <div class="inputContainer">
+          <label for="musicAnalysisConcurrentTracks">Concurrent tracks</label>
+          <input is="emby-input" id="musicAnalysisConcurrentTracks" type="number" min="1" max="4" required>
+          <div class="fieldDescription">Use the Worker's parallelism setting or a lower value. Restart Jellyfin after changing this.</div>
+        </div>
+        <div class="checkboxContainer">
+          <label><input is="emby-checkbox" type="checkbox" id="musicAnalysisStartup"> <span>Scan on startup</span></label>
+        </div>
+        <div class="inputContainer">
+          <label for="musicAnalysisLimit">Tracks per scan (0 for unlimited)</label>
+          <input is="emby-input" id="musicAnalysisLimit" type="number" min="0" required>
+        </div>
+        <p>Leave both prefixes empty for identical paths. If Jellyfin sees /music/Artist/Song.flac and the Worker sees /srv/music/Artist/Song.flac, enter /music and /srv/music respectively.</p>
+        <button type="submit" is="emby-button" class="raised button-submit block"><span>Save</span></button>
+      </form>
+      <button type="button" is="emby-button" class="raised" id="musicAnalysisCheck">Check saved connection</button>
+      <p role="status" id="musicAnalysisStatus"></p>
+    </div>
+  </div>
+  <script type="text/javascript">
+    (() => {
+      const id = 'aec34423-3d88-4546-b1da-2cb68fa3f212';
+      const page = document.querySelector('#musicAnalysis');
+      const field = suffix => page.querySelector('#musicAnalysis' + suffix);
+      field('Check').addEventListener('click', async () => {
+        field('Check').disabled = true;
+        field('Status').textContent = 'Connecting...';
+        try {
+          await ApiClient.getJSON(ApiClient.getUrl('MusicAnalysis/Worker'));
+          field('Status').textContent = 'Worker connected.';
+        } catch (error) {
+          field('Status').textContent = 'Connection failed. Check the saved address and token.';
+        } finally {
+          field('Check').disabled = false;
+        }
+      });
+      page.addEventListener('pageshow', async () => {
+        const config = await ApiClient.getPluginConfiguration(id);
+        field('Startup').checked = config.ScanOnStartup;
+        field('Limit').value = config.MaxTracksPerScan;
+        field('Enabled').checked = config.Enabled;
+        field('Upload').checked = config.UploadMedia;
+        field('WorkerUrl').value = config.WorkerUrl;
+        field('ServerPrefix').value = config.ServerMediaPrefix;
+        field('WorkerPrefix').value = config.WorkerMediaPrefix;
+        field('Timeout').value = config.RequestTimeoutMinutes;
+        field('ConcurrentTracks').value = config.ConcurrentTracks;
+      });
+      field('Form').addEventListener('submit', async event => {
+        event.preventDefault();
+        const config = await ApiClient.getPluginConfiguration(id);
+        config.ScanOnStartup = field('Startup').checked;
+        config.MaxTracksPerScan = Number(field('Limit').value);
+        config.Enabled = field('Enabled').checked;
+        config.UploadMedia = field('Upload').checked;
+        config.WorkerUrl = field('WorkerUrl').value.trim();
+        config.ServerMediaPrefix = field('ServerPrefix').value.trim();
+        config.WorkerMediaPrefix = field('WorkerPrefix').value.trim();
+        config.RequestTimeoutMinutes = Number(field('Timeout').value);
+        config.ConcurrentTracks = Number(field('ConcurrentTracks').value);
+        Dashboard.processPluginConfigurationUpdateResult(await ApiClient.updatePluginConfiguration(id, config));
+      });
+    })();
+  </script>
+</div>

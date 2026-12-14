@@ -22,7 +22,7 @@ The music analysis plugin used in [Bell](https://github.com/6xingyv/bell).
    https://raw.githubusercontent.com/6xingyv/bell-music-analysis/manifest/manifest.json
 
 2. Install **Music Analysis** from the catalog and restart Jellyfin.
-3. Download [AnalysisWorker.zip](https://github.com/6xingyv/bell-music-analysis/releases/latest/download/AnalysisWorker.zip) and follow the [Worker setup](docs/worker.md).
+3. Follow the [Worker setup](docs/worker.md).
 
 Requires Jellyfin 12.0 or later.
 

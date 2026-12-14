@@ -4,19 +4,15 @@ Run the Worker on the Jellyfin host with read access to your music. These exampl
 
 ## 1. Get the Worker
 
-Extract `AnalysisWorker.zip` and open a terminal in the extracted folder. The ZIP includes the MSS model.
-
-<details>
-<summary>Using a Git checkout instead?</summary>
-
-From the repository root, download the MSS model with [Git LFS](https://git-lfs.com/).
+Download [Git LFS](https://git-lfs.com/).
 
 ```sh
+git clone https://github.com/6xingyv/bell-music-analysis
+cd bell-music-analysis
 git lfs install
 git lfs pull --include="worker/models/separator.tflite"
 ```
 
-</details>
 
 ## 2. Install and download models
 
